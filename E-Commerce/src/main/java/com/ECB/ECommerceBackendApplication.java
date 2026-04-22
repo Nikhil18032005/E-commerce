@@ -15,17 +15,17 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 @SpringBootApplication
 public class ECommerceBackendApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(ECommerceBackendApplication.class, args);
-	}
-	
-	@Bean
-	public OpenAPI customOpenAPI(@Value("${springdoc.version}") String appVersion) {
-	   return new OpenAPI()
-	    .components(new Components().addSecuritySchemes("basicScheme",
-	            new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("basic")))
-	    .info(new Info().title("E-Commerce Application REST API").version(appVersion)
-	            .license(new License().name("Apache 2.0").url("http://springdoc.org")));
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(ECommerceBackendApplication.class, args);
+    }
+
+    @Bean
+    public OpenAPI customOpenAPI(@Value("${springdoc.version}") String appVersion) {
+        return new OpenAPI()
+                .components(new Components().addSecuritySchemes("basicScheme",
+                        new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("basic")))
+                .info(new Info().title("E-Commerce Application REST API").version(appVersion)
+                        .license(new License().name("Apache 2.0").url("http://springdoc.org")));
+    }
 
 }
